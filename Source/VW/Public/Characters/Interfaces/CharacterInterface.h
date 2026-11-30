@@ -8,7 +8,7 @@
 
 struct FProjectileCollision;
 
-DECLARE_MULTICAST_DELEGATE_TwoParams(FOnPlayerDeath, float, float);
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnPlayerDeath, float, float, FTransform);
 
 // This class does not need to be modified.
 UINTERFACE(MinimalAPI)

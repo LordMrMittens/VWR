@@ -22,6 +22,8 @@ void AVoidWingGameMode::BeginPlay()
 
 void AVoidWingGameMode::OnPlayerDeath(float LastRotation, float LastAltitude)
 {
+	GetWorldTimerManager().ClearTimer(PlayerRespawnTimerHandle);
+
 	FTimerDelegate RespawnDelegate = FTimerDelegate::CreateUObject(
 		this,
 		&AVoidWingGameMode::RespawnPlayer,
@@ -34,6 +36,9 @@ void AVoidWingGameMode::OnPlayerDeath(float LastRotation, float LastAltitude)
 
 void AVoidWingGameMode::RespawnPlayer(float LastRotation, float LastAltitude)
 {
+	UWorld* World = GetWorld();
+	if (!World || !DefaultPawnClass) return;
+
 	FTransform DeathTransform = MovementUtils::CalculateInitialTransform(LastRotation, LastAltitude, DistanceToCenter, CenterPoint);
 	APlayerCharacter* PlayerActor = GetWorld()->SpawnActorDeferred<APlayerCharacter>(DefaultPawnClass, DeathTransform);
 
@@ -41,7 +46,12 @@ void AVoidWingGameMode::RespawnPlayer(float LastRotation, float LastAltitude)
 
 	PlayerActor->UpdateInitialPositionVariable(LastRotation, LastAltitude);
 	PlayerActor->FinishSpawning(DeathTransform);
-	//do we need to possess
+
+	if (APlayerController* PC = World->GetFirstPlayerController())
+	{
+		PC->Possess(PlayerActor);
+	}
+
 }
 
 

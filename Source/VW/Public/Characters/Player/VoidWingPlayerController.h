@@ -36,11 +36,17 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> ShootAction;
 
+	UPROPERTY(EditAnywhere, Category = "Death")
+	TSubclassOf<ACameraActor> DeathCameraActorClass;
+
+	UPROPERTY(VisibleAnywhere, Category = "Death")
+	TWeakObjectPtr<ACameraActor> DeathCameraActor;
+
 	UPROPERTY()
 	TScriptInterface<ICharacterInterface> ControlledPawn;
 
 	UFUNCTION()
-	void OnPlayerDied(float LastRotation, float LastAltitude);
+	void OnPlayerDied(float LastRotation, float LastAltitude, FTransform CameraDeathTransform);
 
 	void Move(const FInputActionValue& InputActionValue);
 	void Shoot();

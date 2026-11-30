@@ -4,6 +4,7 @@
 #include "Characters/Player/VoidWingPlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "Camera/CameraActor.h"
 #include "Gameplay/Interfaces/GameModeInterface.h"
 #include "GameFramework/GameModeBase.h"
 #include "InputMappingContext.h"
@@ -45,16 +46,36 @@ void AVoidWingPlayerController::OnPossess(APawn* PossessedPawn)
 {
 	Super::OnPossess(PossessedPawn);
 	FindControlledPawn(PossessedPawn);
-
-
+	ControlledPawn->GetOnPlayerDeathDelegate()->RemoveAll(this);
 	ControlledPawn->GetOnPlayerDeathDelegate()->AddUObject(this, &AVoidWingPlayerController::OnPlayerDied);
+	if (DeathCameraActor.IsValid())
+	{
+		DeathCameraActor->Destroy();
+		DeathCameraActor = nullptr;
+	}
+
 }
 
-void AVoidWingPlayerController::OnPlayerDied(float LastRotation, float LastAltitude)
+void AVoidWingPlayerController::OnPlayerDied(float LastRotation, float LastAltitude, FTransform CameraDeathTransform)
 {
-	if (IGameModeInterface* VWGameMode = Cast<IGameModeInterface>(GetWorld()->GetAuthGameMode()))
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	if (IGameModeInterface* VWGameMode = Cast<IGameModeInterface>(World->GetAuthGameMode()))
 	{
 		VWGameMode->OnPlayerDeath(LastRotation, LastAltitude);
+	}
+
+	if (DeathCameraActorClass)
+	{
+		DeathCameraActor = World->SpawnActor<ACameraActor>(DeathCameraActorClass, CameraDeathTransform);
+		if (DeathCameraActor.IsValid())
+		{
+			SetViewTargetWithBlend(DeathCameraActor.Get(), 0.0f);
+		}
 	}
 }
 

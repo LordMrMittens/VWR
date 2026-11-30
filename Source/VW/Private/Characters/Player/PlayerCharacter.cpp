@@ -76,7 +76,8 @@ void APlayerCharacter::BeginPlay()
 
 void APlayerCharacter::DeathSequence()
 {
-	OnPlayerDeath.Broadcast(Rotation, Altitude);
+	FTransform CameraTransform = Camera->GetComponentTransform();
+	OnPlayerDeath.Broadcast(Rotation, Altitude, CameraTransform);
 	if (IsValid(AudioPlayerComponent)) AudioPlayerComponent->PlaySoundOnce(FName("Death"));
 	//Other Death Logic
 	this->Destroy();
