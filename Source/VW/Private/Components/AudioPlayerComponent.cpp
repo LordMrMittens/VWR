@@ -3,6 +3,7 @@
 
 #include "Components/AudioPlayerComponent.h"
 #include "Components/AudioComponent.h"
+#include "GameplayTagContainer.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -22,7 +23,8 @@ void UAudioPlayerComponent::PlaySoundLoopingAttached(FName AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
 	StopAttachedLoopSound();
-	if (USoundBase* Sound = FindSound(AudioTag)) 
+	FGameplayTag TEMPTAG;
+	if (USoundBase* Sound = FindSound(TEMPTAG))
 	{
 		if (USceneComponent* Root = OwnerActor->GetRootComponent())
 		{
@@ -35,7 +37,8 @@ void UAudioPlayerComponent::PlaySoundLoopingDetached(FName AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
 	StopDetachedLoopSound();
-	if (USoundBase* Sound = FindSound(AudioTag))
+	FGameplayTag TEMPTAG;
+	if (USoundBase* Sound = FindSound(TEMPTAG))
 	{
 		if (UAudioComponent* SpawnedLoop = UGameplayStatics::SpawnSoundAtLocation(this, Sound, OwnerActor->GetActorLocation()))
 		{
@@ -62,7 +65,8 @@ void UAudioPlayerComponent::PlaySoundLoopingDetached(FName AudioTag)
 void UAudioPlayerComponent::PlaySoundOnce(FName AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
-	if (USoundBase* Sound = FindSound(AudioTag))
+	FGameplayTag TEMPTAG;
+	if (USoundBase* Sound = FindSound(TEMPTAG))
 	{
 		UGameplayStatics::PlaySoundAtLocation(this, Sound, OwnerActor->GetActorLocation());
 	}
@@ -84,8 +88,8 @@ void UAudioPlayerComponent::StopDetachedLoopSound()
 	ActiveDetachedLoopComponent = nullptr;
 }
 
-USoundBase* UAudioPlayerComponent::FindSound(FName AudioTag)
+USoundBase* UAudioPlayerComponent::FindSound(FGameplayTag AudioTag)
 {
-	USoundBase* const* FoundSound = AvailableAudios.Find(AudioTag);
-	return FoundSound ? *FoundSound : nullptr;
+	//USoundBase* const* FoundSound = AvailableAudiosTAGS.Find(AudioTag);
+	return nullptr;//FoundSound ? *FoundSound : nullptr;
 }
