@@ -88,8 +88,9 @@ void UAudioPlayerComponent::StopDetachedLoopSound()
 	ActiveDetachedLoopComponent = nullptr;
 }
 
-USoundBase* UAudioPlayerComponent::FindSound(FGameplayTag AudioTag)
+USoundBase* UAudioPlayerComponent::FindSound(const FGameplayTag& AudioTag) const
 {
-	//USoundBase* const* FoundSound = AvailableAudiosTAGS.Find(AudioTag);
-	return nullptr;//FoundSound ? *FoundSound : nullptr;
+	if (!IsValid(SFXDataAsset) || !AudioTag.IsValid()) return nullptr;
+	TObjectPtr<USoundBase>* FoundSound = SFXDataAsset->AvailableAudios.Find(AudioTag);
+	return FoundSound ? *FoundSound : nullptr;
 }

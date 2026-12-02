@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "GameplayTagContainer.h"
+#include "Data/SFXData.h"
 #include "AudioPlayerComponent.generated.h"
 
 /**
@@ -27,12 +28,11 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
 
-	USoundBase* FindSound(FGameplayTag AudioTag);
+	USoundBase* FindSound(const FGameplayTag& AudioTag) const;
+
 
 	UPROPERTY(EditAnywhere, Category = "Audio")
-	TMap<FName, USoundBase*> AvailableAudios;
-	UPROPERTY(EditAnywhere, Category = "Audio")
-	TMap<FGameplayTag, USoundBase*> AvailableAudiosTAGS; // delete the FNAME TMAP and rename this one 
+	TObjectPtr <USFXData> SFXDataAsset;
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	float MaxDurationForDetachedLoops{ 5.0f };
 	TObjectPtr<UAudioComponent> ActiveAttachedLoopComponent;
