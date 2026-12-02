@@ -39,12 +39,6 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Effects")
 	TObjectPtr<UNiagaraSystem> HitSystem;
 
-	UPROPERTY(EditAnywhere, Category = "Effects")
-	TObjectPtr<USoundBase> HitAudio;
-
-	UPROPERTY(EditAnywhere, Category = "Effects")
-	TObjectPtr<USoundBase> ProjectileAudio;
-
 	float HorizontalDirection{ 0.0f };
 	float VerticalDirection{ 0.0f };
 public:

@@ -67,6 +67,9 @@ private:
 	FVector2D ShootingOffset{ 0.0f };
 	UFUNCTION()
 	void DeathSequence();
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	FGameplayTag Gunshot;
+
 
 	
 

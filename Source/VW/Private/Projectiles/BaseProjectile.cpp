@@ -35,7 +35,7 @@ void ABaseProjectile::OnProjectileOverlaps(AActor* OverlappedActor, AActor* Othe
 
 
 	if (!IsValid(OtherActor)) return;
-	AudioPlayerComponent->PlaySoundOnce(FName("Hit"));
+	AudioPlayerComponent->PlaySoundOnce(Hit);
 	if(ICharacterInterface* HitActor = Cast<ICharacterInterface>(OtherActor))
 	{
 		ProjectileData.Location = GetActorLocation();

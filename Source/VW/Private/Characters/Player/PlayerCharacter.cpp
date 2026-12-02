@@ -36,7 +36,7 @@ void APlayerCharacter::UpdateHealth(int Value)
 void APlayerCharacter::Shoot()
 {
 	GunComponent->Shoot(Rotation, Altitude, ShootingOffset);
-	AudioPlayerComponent->PlaySoundOnce(FName("Gunshot"));
+	AudioPlayerComponent->PlaySoundOnce(Gunshot);
 }
 
 void APlayerCharacter::Move(float HorizontalDir, float VerticalDir, float DeltaSeconds)
@@ -52,7 +52,7 @@ void APlayerCharacter::Move(float HorizontalDir, float VerticalDir)
 void APlayerCharacter::GetHit(FProjectileCollision CollisionData)
 {
 	UpdateHealth(CollisionData.Damage);
-	AudioPlayerComponent->PlaySoundOnce(FName("Hit"));
+	AudioPlayerComponent->PlaySoundOnce(Hit);
 	//Audio Visual Feedback
 }
 
@@ -78,7 +78,7 @@ void APlayerCharacter::DeathSequence()
 {
 	FTransform CameraTransform = Camera->GetComponentTransform();
 	OnPlayerDeath.Broadcast(Rotation, Altitude, CameraTransform);
-	if (IsValid(AudioPlayerComponent)) AudioPlayerComponent->PlaySoundOnce(FName("Death"));
+	if (IsValid(AudioPlayerComponent)) AudioPlayerComponent->PlaySoundOnce(Death);
 	//Other Death Logic
 	this->Destroy();
 }

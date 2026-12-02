@@ -45,11 +45,11 @@ void AInstancedMasterEnemySquad::GetHit(FProjectileCollision CollisionData)
 	for (int32 Index : HitInvadersIndexes)
 	{
 		PerInstanceStats[Index].bIsDead = (PerInstanceStats[Index].Health += CollisionData.Damage) <= 0;
-		AudioPlayerComponent->PlaySoundOnce(FName("Hit"));
+		AudioPlayerComponent->PlaySoundOnce(Hit);
 		if (PerInstanceStats[Index].bIsDead)
 		{
 			//SFX and VFX, Score, Items Spawned etc
-			AudioPlayerComponent->PlaySoundOnce(FName("Death"));
+			AudioPlayerComponent->PlaySoundOnce(Death);
 			ISMAlienMesh->UpdateInstanceTransform(Index, FTransform(FRotator::ZeroRotator, FVector::ZeroVector, FVector::ZeroVector), false, true, true);
 			if (--AliveEnemiesInSquad <= 0) 
 			{
@@ -108,5 +108,5 @@ void AInstancedMasterEnemySquad::Shoot()
 	}
 	float TimeToShoot = FMath::RandRange(MinTimeBetweenShots, MaxTimeBetweenShots);
 	GetWorldTimerManager().SetTimer(ShootingTimerHandle, this, &AInstancedMasterEnemySquad::Shoot, TimeToShoot);
-	AudioPlayerComponent->PlaySoundOnce(FName("Gunshot"));
+	AudioPlayerComponent->PlaySoundOnce(Gunshot);
 }

@@ -16,9 +16,9 @@ class VW_API UAudioPlayerComponent : public UActorComponent
 {
 	GENERATED_BODY()
 public:
-	void PlaySoundLoopingAttached(FName AudioTag);
-	void PlaySoundLoopingDetached(FName AudioTag);
-	void PlaySoundOnce(FName AudioTag);
+	void PlaySoundLoopingAttached(const FGameplayTag& AudioTag);
+	void PlaySoundLoopingDetached(const FGameplayTag& AudioTag);
+	void PlaySoundOnce(const FGameplayTag& AudioTag);
 
 	void StopAttachedLoopSound();
 	void StopDetachedLoopSound();

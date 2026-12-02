@@ -41,6 +41,9 @@ protected:
 
 	virtual void BeginPlay() override;
 
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	FGameplayTag Gunshot;
+
 private:
 
 	UPROPERTY(EditAnywhere, Category = "Components")

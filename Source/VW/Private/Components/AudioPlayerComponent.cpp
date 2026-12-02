@@ -19,12 +19,12 @@ void UAudioPlayerComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	StopAttachedLoopSound();
 }
 
-void UAudioPlayerComponent::PlaySoundLoopingAttached(FName AudioTag)
+void UAudioPlayerComponent::PlaySoundLoopingAttached(const FGameplayTag& AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
 	StopAttachedLoopSound();
-	FGameplayTag TEMPTAG;
-	if (USoundBase* Sound = FindSound(TEMPTAG))
+
+	if (USoundBase* Sound = FindSound(AudioTag))
 	{
 		if (USceneComponent* Root = OwnerActor->GetRootComponent())
 		{
@@ -33,12 +33,11 @@ void UAudioPlayerComponent::PlaySoundLoopingAttached(FName AudioTag)
 	}
 }
 
-void UAudioPlayerComponent::PlaySoundLoopingDetached(FName AudioTag)
+void UAudioPlayerComponent::PlaySoundLoopingDetached(const FGameplayTag& AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
 	StopDetachedLoopSound();
-	FGameplayTag TEMPTAG;
-	if (USoundBase* Sound = FindSound(TEMPTAG))
+	if (USoundBase* Sound = FindSound(AudioTag))
 	{
 		if (UAudioComponent* SpawnedLoop = UGameplayStatics::SpawnSoundAtLocation(this, Sound, OwnerActor->GetActorLocation()))
 		{
@@ -62,11 +61,11 @@ void UAudioPlayerComponent::PlaySoundLoopingDetached(FName AudioTag)
 	}
 }
 
-void UAudioPlayerComponent::PlaySoundOnce(FName AudioTag)
+void UAudioPlayerComponent::PlaySoundOnce(const FGameplayTag& AudioTag)
 {
 	if (!IsValid(OwnerActor)) return;
-	FGameplayTag TEMPTAG;
-	if (USoundBase* Sound = FindSound(TEMPTAG))
+
+	if (USoundBase* Sound = FindSound(AudioTag))
 	{
 		UGameplayStatics::PlaySoundAtLocation(this, Sound, OwnerActor->GetActorLocation());
 	}

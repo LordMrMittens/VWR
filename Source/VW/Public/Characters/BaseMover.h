@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
+#include "GameplayTagContainer.h"
 #include "BaseMover.generated.h"
 
 class UAudioPlayerComponent;
@@ -48,4 +49,9 @@ protected:
 	float DistanceFromCenter{ 2000.0f }; //MUST GET FROM GAME SETTINGS DELETE MESSAGE WHEN IMPLEMENTED
 
 	const FVector CenterPoint{ 0.0f };
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	FGameplayTag Hit;
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	FGameplayTag Death;
 };
