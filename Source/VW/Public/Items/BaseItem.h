@@ -4,10 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Characters/BaseMover.h"
+#include "Structs/ItemFragment.h"
 #include "BaseItem.generated.h"
 
 class USphereComponent;
 class UStaticMeshComponent;
+
 /**
  * 
  */
@@ -35,6 +37,13 @@ private:
 	TObjectPtr<USphereComponent> SphereComponent;
 	UPROPERTY(EditAnywhere, Category = "Default Components")
 	TObjectPtr<UStaticMeshComponent> Mesh;
+
+	UPROPERTY(EditAnywhere, Category = "Item")
+	TArray<FItemFragment> ItemFragments;
+
+	//Handle the below with fragment tags
+	//UPROPERTY(EditAnywhere, Category = "Item")
+	//FGameplayTag ItemTag;
 
 	UFUNCTION()
 	void OnItemOverlaps(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);

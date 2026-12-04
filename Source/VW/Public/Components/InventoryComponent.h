@@ -24,5 +24,13 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-		
+		//absorb items
+		//Drop items
+		//Evaluate possessed items and alter player and enemy properties
+			//Are we bound to other components to achieve this
+		//make new abilities available (shield for example)
+			//Do we attach new components? or modify existing ones(i.e. shield component, dash component, different guns that shoot in different ways? etc)
+			//if so do we create separate components for each main gun style? (spread, machine gun, sniper, missiles)
+		//UI connection to visualise what the inventory has
+		// Permanent unlocks??
 };
