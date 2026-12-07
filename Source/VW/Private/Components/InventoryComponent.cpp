@@ -2,6 +2,7 @@
 
 
 #include "Components/InventoryComponent.h"
+#include "Items/BaseItem.h"
 
 // Sets default values for this component's properties
 UInventoryComponent::UInventoryComponent()
@@ -30,5 +31,10 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+void UInventoryComponent::PickUpItem(ABaseItem* Item)
+{
+
 }
 

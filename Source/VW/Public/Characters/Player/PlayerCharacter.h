@@ -13,6 +13,7 @@ class UStaticMeshComponent;
 class UBillboardComponent;
 class ABaseProjectile;
 class UGunComponent;
+class UInventoryComponent;
 
 UCLASS()
 class VW_API APlayerCharacter : public ABaseMover, public ICharacterInterface
@@ -40,6 +41,9 @@ public:
 
 	virtual FOnPlayerDeath* GetOnPlayerDeathDelegate() override;
 
+	UFUNCTION()
+	virtual void PickUpItem(ABaseItem* Item) override;
+
 protected:
 
 	virtual void BeginPlay() override;
@@ -60,6 +64,8 @@ private:
 	TObjectPtr <UGunComponent> GunComponent;
 	UPROPERTY(EditAnywhere, Category = "Default Components")
 	TObjectPtr <UHealthComponent> HealthComponent;
+	UPROPERTY(EditAnywhere, Category = "Default Components")
+	TObjectPtr <UInventoryComponent> InventoryComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Default Variables")
 	float IntialAltitude{ 10.f };

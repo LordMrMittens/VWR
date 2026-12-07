@@ -6,6 +6,7 @@
 #include "Components/BillboardComponent.h"
 #include "Components/AutoSizeCamera.h"
 #include "Components/GunComponent.h"
+#include "Components/InventoryComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Projectiles/BaseProjectile.h"
 
@@ -24,6 +25,7 @@ APlayerCharacter::APlayerCharacter()
 	GunComponent = CreateDefaultSubobject<UGunComponent>(TEXT("Gun"));
 	GunComponent->SetupAttachment(GunMesh);
 	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("Health Component"));
+	InventoryComponent = CreateDefaultSubobject<UInventoryComponent>(TEXT("Inventory Component"));
 
 }
 
@@ -64,6 +66,12 @@ float APlayerCharacter::GetRotation()
 FOnPlayerDeath* APlayerCharacter::GetOnPlayerDeathDelegate()
 {
 	return &OnPlayerDeath;
+}
+
+void APlayerCharacter::PickUpItem(ABaseItem* Item)
+{
+	if (!IsValid(InventoryComponent)) return;
+	InventoryComponent->PickUpItem(Item);
 }
 
 void APlayerCharacter::BeginPlay()

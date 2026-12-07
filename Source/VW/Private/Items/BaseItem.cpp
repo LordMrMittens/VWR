@@ -26,6 +26,8 @@ void ABaseItem::BeginPlay()
 {
 	Super::BeginPlay();
 	checkf(IsValid(SphereComponent), TEXT("BaseItem: No valid sphere component was detected"));
+
+	//PlayItem Hum sound if relevant
 	SphereComponent->OnComponentBeginOverlap.AddDynamic(this, &ABaseItem::OnItemOverlaps);
 
 }
@@ -33,12 +35,12 @@ void ABaseItem::BeginPlay()
 void ABaseItem::OnItemOverlaps(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (!IsValid(OtherActor) || IsActorBeingDestroyed() || !IsValid(this)) return;
-	//set collision settings so it doesnt collide with enemies or bullets
 	//It should only collide with floor or player
+	//set collision settings so it doesnt collide with enemies or bullets
 	if (ICharacterInterface* HitActor = Cast<ICharacterInterface>(OtherActor)) // if colliding with player it gets picked up
 	{
-		//pick up item 
-		//give item properties to player
+		HitActor->PickUpItem(this);
+		//SFX VFX
 		Destroy();
 	}
 	else {

@@ -6,6 +6,7 @@
 #include "UObject/Interface.h"
 #include "CharacterInterface.generated.h"
 
+class ABaseItem;
 struct FProjectileCollision;
 
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnPlayerDeath, float, float, FTransform);
@@ -38,5 +39,8 @@ public:
 
 	virtual float GetRotation();
 
+	virtual void PickUpItem(ABaseItem* Item);
+
 	virtual FOnPlayerDeath* GetOnPlayerDeathDelegate() { return nullptr; }
+
 };

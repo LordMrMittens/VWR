@@ -6,6 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "InventoryComponent.generated.h"
 
+class ABaseItem;
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class VW_API UInventoryComponent : public UActorComponent
@@ -24,6 +25,7 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	void PickUpItem(ABaseItem* Item);
 		//absorb items
 		//Drop items
 		//Evaluate possessed items and alter player and enemy properties

@@ -30,3 +30,7 @@ float ICharacterInterface::GetRotation()
 {
     return 0.0f;
 }
+
+void ICharacterInterface::PickUpItem(ABaseItem* Item)
+{
+}
