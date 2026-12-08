@@ -6,6 +6,9 @@
 #include "StructUtils/InstancedStruct.h"
 #include "ItemFragment.generated.h"
 
+class ICharacterInterface;
+class UActorComponent;
+
 USTRUCT(BlueprintType)
 struct FItemFragment
 {
@@ -23,8 +26,7 @@ private:
 	FGameplayTag FragmentTag = FGameplayTag::EmptyTag;
 
 public:
-	virtual void OnConsume(APlayerController* PlayerController) {}
-	virtual void Manifest() {}
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) {}
 	FGameplayTag GetFragmentTag() const { return FragmentTag; }
 	void SetFragmentTag(FGameplayTag Tag) { FragmentTag = Tag; }
 
@@ -39,7 +41,7 @@ struct FStatModifier : public FItemFragment
 
 public:
 
-	virtual void OnConsume(APlayerController* PlayerController) {}
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
 
 private:
 
@@ -58,25 +60,16 @@ struct FActionModifier : public FItemFragment
 
 public:
 
-	virtual void OnConsume(APlayerController* PlayerController) override {}
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
 
 private:
-	UPROPERTY(EditAnywhere, Category = "Inventory", meta = (ExcludeBaseStruct))
-	TArray<TInstancedStruct<FActionModifier>> ActionModifiers;
+	UPROPERTY(EditAnywhere, Category = "Inventory")
+	TSubclassOf<UActorComponent> ActionModule;
 };
 
 USTRUCT(BlueprintType)
 struct FConsumableFragment : public FItemFragment
 {
 	GENERATED_BODY()
-
-public:
-
-	virtual void OnConsume(APlayerController* PlayerController) override;
-
-private:
-
-	UPROPERTY(EditAnywhere, Category = "Inventory", meta = (ExcludeBaseStruct))
-	TArray<TInstancedStruct<FStatModifier>> StatModifiers;
 
 };
