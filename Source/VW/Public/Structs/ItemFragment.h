@@ -29,13 +29,17 @@ public:
 	virtual void OnConsume(ICharacterInterface* CharacterInterface) {}
 	FGameplayTag GetFragmentTag() const { return FragmentTag; }
 	void SetFragmentTag(FGameplayTag Tag) { FragmentTag = Tag; }
+};
 
-
+USTRUCT(BlueprintType)
+struct FInventoryItemFragment : public FItemFragment
+{
+	GENERATED_BODY()
 
 };
 
 USTRUCT(BlueprintType)
-struct FStatModifier : public FItemFragment
+struct FStatItem : public FInventoryItemFragment
 {
 	GENERATED_BODY()
 
@@ -43,33 +47,96 @@ public:
 
 	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
 
-private:
+protected:
+
+	UPROPERTY(EditAnywhere, Category = "Inventory", meta = (ExcludeBaseStruct))
+	TArray<TInstancedStruct<FStatModifier>> StatModifiers;
+
+};
+
+USTRUCT(BlueprintType)
+struct FActionItem : public FInventoryItemFragment
+{
+	GENERATED_BODY()
+
+public:
+
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
+
+protected:
+	UPROPERTY(EditAnywhere, Category = "Inventory", meta = (ExcludeBaseStruct))
+	TArray<TInstancedStruct<FActionModifier>> ActionModifiers;
+
+};
+///////////////////////*********************STATS********************/////////////////////////
+USTRUCT(BlueprintType)
+struct FStatModifier : public FInventoryItemFragment
+{
+	GENERATED_BODY()
+
+public:
+
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) {};
+
+protected:
 
 	UPROPERTY(EditAnywhere, Category = "Inventory")
 	float Value{ 0.f };
+
 
 public:
 	float GetValue() const { return Value; }
 	void SetValue(const float InValue) { Value = InValue; }
 };
 
+
 USTRUCT(BlueprintType)
-struct FActionModifier : public FItemFragment
+struct FHealthPotionFragment : public FStatModifier
 {
 	GENERATED_BODY()
 
 public:
 
 	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
-
-private:
-	UPROPERTY(EditAnywhere, Category = "Inventory")
-	TSubclassOf<UActorComponent> ActionModule;
 };
 
+
+
+///////////////////////*********************ACTIONS********************/////////////////////////
 USTRUCT(BlueprintType)
-struct FConsumableFragment : public FItemFragment
+struct FActionModifier : public FInventoryItemFragment
 {
 	GENERATED_BODY()
 
+public:
+
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) {};
+
+protected:
+
+	UPROPERTY(EditAnywhere, Category = "Inventory")
+	float Value{ 0.f };
+
+	UPROPERTY(EditAnywhere, Category = "Inventory")
+	TSubclassOf<UActorComponent> ActionModule;
+
+public:
+	float GetValue() const { return Value; }
+	void SetValue(const float InValue) { Value = InValue; }
+	TSubclassOf<UActorComponent> GetActionModule() const { return ActionModule; }
+	void SetActionModule(const TSubclassOf<UActorComponent> InActionModule) { ActionModule = InActionModule; }
+
 };
+
+USTRUCT(BlueprintType)
+struct FWaveGunModifier : public FActionModifier
+{
+	GENERATED_BODY()
+
+public:
+
+	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
+};
+
+
+
