@@ -77,7 +77,7 @@ void APlayerCharacter::PickUpItem(ABaseItem* Item)
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	checkf(IsValid(HealthComponent), TEXT("APlayerCharacter: HealthComponent not found!"));
+	if (!IsValid(HealthComponent)) return;
 	HealthComponent->OnDeath.AddDynamic(this, &APlayerCharacter::DeathSequence);
 	SetInitialPosition(FMath::RandRange(0, 360), IntialAltitude);
 }

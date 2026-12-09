@@ -55,7 +55,7 @@ void UAudioPlayerComponent::PlaySoundLoopingDetached(const FGameplayTag& AudioTa
 					}
 				});
 			UWorld* World = GetWorld();
-			checkf(World, TEXT("AudioPlayerComponent: Failed to get World when setting detached loop safety destruction timer"));
+			if (!IsValid(World)) return;
 			World->GetTimerManager().SetTimer(SafetyTimer, StopDelegate, MaxDurationForDetachedLoops, false);
 		}
 	}

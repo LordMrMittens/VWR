@@ -23,8 +23,7 @@ AInstancedMasterEnemySquad::AInstancedMasterEnemySquad()
 void AInstancedMasterEnemySquad::BeginPlay()
 {
 	Super::BeginPlay();
-	checkf(IsValid(ISMAlienMesh), TEXT("Enemy Squad has no valid ISM Component"));
-
+	if (!IsValid(ISMAlienMesh)) return;
 	for (int32 r = 0; r < NumberOfRows; r++)
 	{
 		for (int32 c = 0; c < NumberOfColumns; c++) 

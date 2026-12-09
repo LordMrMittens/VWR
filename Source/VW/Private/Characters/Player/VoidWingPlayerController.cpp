@@ -14,7 +14,7 @@
 void AVoidWingPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
-	checkf(InputMappingContext, TEXT("AVoidWingPlayerController: No InputMappingContext found"));
+	if (!IsValid(InputMappingContext)) return;
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
 	if (Subsystem)
 	{

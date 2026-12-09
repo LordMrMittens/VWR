@@ -25,8 +25,7 @@ void ABaseItem::Tick(float DeltaTime)
 void ABaseItem::BeginPlay()
 {
 	Super::BeginPlay();
-	checkf(IsValid(SphereComponent), TEXT("BaseItem: No valid sphere component was detected"));
-
+	if (!IsValid(SphereComponent)) return;
 	//PlayItem Hum sound if relevant
 	SphereComponent->OnComponentBeginOverlap.AddDynamic(this, &ABaseItem::OnItemOverlaps);
 
