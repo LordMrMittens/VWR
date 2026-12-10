@@ -39,8 +39,9 @@ private:
 	TObjectPtr<UStaticMeshComponent> Mesh;
 
 	UPROPERTY(EditAnywhere, Category = "Item")
-	TArray<FItemFragment> ItemFragments;
+	TArray <TInstancedStruct<FInventoryItemFragment>> ItemFragments;
 
+	bool bIsConsumed { false };
 	//Handle the below with fragment tags
 	//UPROPERTY(EditAnywhere, Category = "Item")
 	//FGameplayTag ItemTag;

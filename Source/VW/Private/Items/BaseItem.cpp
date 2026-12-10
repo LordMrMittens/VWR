@@ -33,12 +33,18 @@ void ABaseItem::BeginPlay()
 
 void ABaseItem::OnItemOverlaps(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (!IsValid(OtherActor) || IsActorBeingDestroyed() || !IsValid(this)) return;
+	if (bIsConsumed || !IsValid(OtherActor) || IsActorBeingDestroyed() || !IsValid(this)) return;
 	//It should only collide with floor or player
 	//set collision settings so it doesnt collide with enemies or bullets
 	if (ICharacterInterface* HitActor = Cast<ICharacterInterface>(OtherActor)) // if colliding with player it gets picked up
 	{
-		HitActor->PickUpItem(this);
+		bIsConsumed = true;
+		for (auto& Fragment : ItemFragments) 
+		{
+			if (!Fragment.IsValid()) continue;
+			auto& FragmentReference = Fragment.GetMutable();
+			FragmentReference.OnConsume(HitActor);
+		}
 		//SFX VFX
 		Destroy();
 	}
