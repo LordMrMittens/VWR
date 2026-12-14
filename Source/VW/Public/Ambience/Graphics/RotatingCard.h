@@ -36,4 +36,7 @@ private:
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UStaticMeshComponent> Card;
 
+	UFUNCTION()
+	void OnPlayerDied(float LastRotation, float LastAltitude, FTransform DeathCameraTransform);
+
 };

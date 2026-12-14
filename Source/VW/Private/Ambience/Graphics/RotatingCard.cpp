@@ -27,16 +27,15 @@ void ARotatingCard::BeginPlay()
 void ARotatingCard::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	if (!PlayerCharacter) {
-		AssignPlayerCharacter();
-		return;
-	}
 	RotateWithPlayer();
 }
 
 void ARotatingCard::RotateWithPlayer()
 {
+	if (!PlayerCharacter) {
+		AssignPlayerCharacter();
+		return;
+	}
 	float DesiredRotation = PlayerCharacter->GetRotation();
 	FRotator UpdatedLookAt = MovementUtils::GetUpdatedLookAt(GetActorLocation(), FVector(0));
 	FVector UpdatedPosition = MovementUtils::CalculateUpdatedPosition(DesiredRotation, 0.0f, DistanceFromCenter, CenterPoint);
@@ -49,6 +48,13 @@ void ARotatingCard::AssignPlayerCharacter()
 	if (PlayerPawn && PlayerPawn->GetClass()->ImplementsInterface(UCharacterInterface::StaticClass())) {
 
 		PlayerCharacter = PlayerPawn;
+		PlayerCharacter->GetOnPlayerDeathDelegate()->RemoveAll(this);
+		PlayerCharacter->GetOnPlayerDeathDelegate()->AddUObject(this, &ARotatingCard::OnPlayerDied);
 	}
+}
+
+void ARotatingCard::OnPlayerDied(float LastRotation, float LastAltitude, FTransform DeathCameraTransform)
+{
+	PlayerCharacter = nullptr;
 }
 
