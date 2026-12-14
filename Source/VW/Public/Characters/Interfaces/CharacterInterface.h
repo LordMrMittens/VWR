@@ -7,6 +7,7 @@
 #include "CharacterInterface.generated.h"
 
 class ABaseItem;
+class UAddOn_SpreadGun;
 struct FProjectileCollision;
 
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnPlayerDeath, float, float, FTransform);
@@ -40,6 +41,9 @@ public:
 	virtual float GetRotation();
 
 	virtual void PickUpItem(ABaseItem* Item);
+
+	virtual void AddModule(UActorComponent* Component);
+	virtual void AddGunModule(TSubclassOf<UAddOn_SpreadGun> ComponentClass); //can this be done on the same function using tags instead of a function per module type?
 
 	virtual FOnPlayerDeath* GetOnPlayerDeathDelegate() { return nullptr; }
 

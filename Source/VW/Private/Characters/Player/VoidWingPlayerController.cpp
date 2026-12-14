@@ -22,7 +22,7 @@ void AVoidWingPlayerController::BeginPlay()
 	}
 }
 
-void AVoidWingPlayerController::FindControlledPawn(APawn* PossessedPawn)
+void AVoidWingPlayerController::FindControlledCharacterInterface(APawn* PossessedPawn)
 {
 	if(PossessedPawn && PossessedPawn->GetClass()->ImplementsInterface(UCharacterInterface::StaticClass()))
 	{
@@ -45,9 +45,10 @@ void AVoidWingPlayerController::SetupInputComponent()
 void AVoidWingPlayerController::OnPossess(APawn* PossessedPawn)
 {
 	Super::OnPossess(PossessedPawn);
-	FindControlledPawn(PossessedPawn);
+	FindControlledCharacterInterface(PossessedPawn);
 	ControlledPawn->GetOnPlayerDeathDelegate()->RemoveAll(this);
 	ControlledPawn->GetOnPlayerDeathDelegate()->AddUObject(this, &AVoidWingPlayerController::OnPlayerDied);
+
 	if (DeathCameraActor.IsValid())
 	{
 		DeathCameraActor->Destroy();

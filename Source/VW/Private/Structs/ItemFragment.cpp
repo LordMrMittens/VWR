@@ -1,5 +1,6 @@
 #include "Structs/ItemFragment.h"
 #include "Characters/Interfaces/CharacterInterface.h"
+#include "Components/ActionComponents/Guns/AddOn_SpreadGun.h"
 
 void FStatItem::OnConsume(ICharacterInterface* CharacterInterface)
 {
@@ -32,6 +33,11 @@ void FHealthPotionFragment::OnConsume(ICharacterInterface* CharacterInterface)
 
 void FWaveGunModifier::OnConsume(ICharacterInterface* CharacterInterface)
 {
-	//CharacterIterface->ModifyAction(FGameplayTag, TSubclassOf<UComponent>, Default = Value(in case player has component how much is the current component going to be improved))
-	//CharacterInterface->New Module -> Register->Save UI Info
+
+	if (!CharacterInterface || !ActionModule) return;
+	if (ActionModule->IsChildOf(UAddOn_SpreadGun::StaticClass()))
+	{
+		TSubclassOf<UAddOn_SpreadGun> SpreadGunClass = ActionModule.Get();
+		CharacterInterface->AddGunModule(SpreadGunClass);
+	}
 }

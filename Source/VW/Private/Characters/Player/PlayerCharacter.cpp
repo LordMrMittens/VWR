@@ -7,6 +7,7 @@
 #include "Components/AutoSizeCamera.h"
 #include "Components/GunComponent.h"
 #include "Components/InventoryComponent.h"
+#include "Components/ActionComponents/Guns/AddOn_SpreadGun.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Projectiles/BaseProjectile.h"
 
@@ -32,13 +33,17 @@ APlayerCharacter::APlayerCharacter()
 void APlayerCharacter::UpdateHealth(int Value)
 {
 	HealthComponent->UpdateHealth(Value);
-	
+
 }
 
 void APlayerCharacter::Shoot()
 {
 	GunComponent->Shoot(Rotation, Altitude, ShootingOffset);
 	AudioPlayerComponent->PlaySoundOnce(Gunshot);
+	for (UAddOn_SpreadGun* Gun : GunAddOns)
+	{
+		if (IsValid(Gun)) Gun->Shoot(Rotation, Altitude, ShootingOffset);
+	}
 }
 
 void APlayerCharacter::Move(float HorizontalDir, float VerticalDir, float DeltaSeconds)
@@ -48,7 +53,7 @@ void APlayerCharacter::Move(float HorizontalDir, float VerticalDir, float DeltaS
 
 void APlayerCharacter::Move(float HorizontalDir, float VerticalDir)
 {
-	Move(HorizontalDir, VerticalDir =0.0f, GetWorld()->GetDeltaSeconds());
+	Move(HorizontalDir, VerticalDir = 0.0f, GetWorld()->GetDeltaSeconds());
 }
 
 void APlayerCharacter::GetHit(FProjectileCollision CollisionData)
@@ -61,6 +66,19 @@ void APlayerCharacter::GetHit(FProjectileCollision CollisionData)
 float APlayerCharacter::GetRotation()
 {
 	return Rotation;
+}
+
+void APlayerCharacter::AddModule(UActorComponent* Component)
+{
+}
+
+void APlayerCharacter::AddGunModule(TSubclassOf<UAddOn_SpreadGun> ComponentClass)
+{
+	if (!IsValid(ComponentClass)) return;
+	UAddOn_SpreadGun* GunModule = NewObject<UAddOn_SpreadGun>(this, ComponentClass);
+	if (!GunModule) return;
+	GunModule->RegisterComponent();
+	GunAddOns.Emplace(GunModule);
 }
 
 FOnPlayerDeath* APlayerCharacter::GetOnPlayerDeathDelegate()

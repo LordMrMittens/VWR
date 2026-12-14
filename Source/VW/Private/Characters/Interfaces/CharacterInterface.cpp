@@ -34,3 +34,11 @@ float ICharacterInterface::GetRotation()
 void ICharacterInterface::PickUpItem(ABaseItem* Item)
 {
 }
+
+void ICharacterInterface::AddModule(UActorComponent* Component)
+{
+}
+
+void ICharacterInterface::AddGunModule(TSubclassOf<UAddOn_SpreadGun> ComponentClass)
+{
+}

@@ -50,7 +50,7 @@ private:
 
 	void Move(const FInputActionValue& InputActionValue);
 	void Shoot();
-	void FindControlledPawn(APawn* PossessedPawn);
+	void FindControlledCharacterInterface(APawn* PossessedPawn);
 
 	//****** Debug *******
 

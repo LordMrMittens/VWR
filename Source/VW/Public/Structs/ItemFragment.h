@@ -8,6 +8,7 @@
 
 class ICharacterInterface;
 class UActorComponent;
+class UAddOn_SpreadGun;
 
 USTRUCT(BlueprintType)
 struct FItemFragment
@@ -118,7 +119,7 @@ protected:
 	float Value{ 0.f };
 
 	UPROPERTY(EditAnywhere, Category = "Inventory")
-	TSubclassOf<UActorComponent> ActionModule;
+	TSubclassOf<UActorComponent> ActionModule; //rename to add on module
 
 public:
 	float GetValue() const { return Value; }
@@ -134,7 +135,6 @@ struct FWaveGunModifier : public FActionModifier
 	GENERATED_BODY()
 
 public:
-
 	virtual void OnConsume(ICharacterInterface* CharacterInterface) override;
 };
 

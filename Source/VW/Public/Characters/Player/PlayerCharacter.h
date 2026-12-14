@@ -14,6 +14,7 @@ class UBillboardComponent;
 class ABaseProjectile;
 class UGunComponent;
 class UInventoryComponent;
+class UAddOn_SpreadGun;
 
 UCLASS()
 class VW_API APlayerCharacter : public ABaseMover, public ICharacterInterface
@@ -38,6 +39,9 @@ public:
 	virtual void GetHit(FProjectileCollision CollisionData) override;
 
 	virtual float GetRotation() override;
+
+	virtual void AddModule(UActorComponent* Component) override;
+	virtual void AddGunModule(TSubclassOf<UAddOn_SpreadGun> ComponentClass) override; //can this be done on the same function using tags instead of a function per module type?
 
 	virtual FOnPlayerDeath* GetOnPlayerDeathDelegate() override;
 
@@ -76,6 +80,8 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	FGameplayTag Gunshot;
 
+	UPROPERTY(VisibleAnywhere, Category = "AddOns")
+	TArray<UAddOn_SpreadGun*> GunAddOns;
 
 	
 
